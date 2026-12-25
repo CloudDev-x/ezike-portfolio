@@ -4,20 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ezike Chukwuletam — Cloud Engineer</title>
-<meta name="description" content="Cloud Engineer & DevOps practitioner. AWS certified. I build infrastructure that scales, automate what should not be manual, and ship production-grade cloud systems.">
+<meta name="description" content="Cloud Engineer & DevOps practitioner. I build infrastructure that scales, automate what should not be manual, and ship production-grade cloud systems.">
 <meta name="author" content="Ezike Chukwuletam">
 <meta name="keywords" content="Cloud Engineer, DevOps, AWS, Terraform, Docker, Kubernetes, EKS, Lagos, Nigeria">
 
 <!-- Open Graph -->
 <meta property="og:title" content="Ezike Chukwuletam — Cloud Engineer">
-<meta property="og:description" content="AWS-certified Cloud Engineer & DevOps practitioner. Building infrastructure that scales.">
+<meta property="og:description" content="Cloud Engineer & DevOps practitioner. Building infrastructure that scales.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="hero-photo.jpg">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Ezike Chukwuletam — Cloud Engineer">
-<meta name="twitter:description" content="AWS-certified Cloud Engineer & DevOps practitioner. Building infrastructure that scales.">
+<meta name="twitter:description" content="Cloud Engineer & DevOps practitioner. Building infrastructure that scales.">
 
 <!-- Favicon (terminal cloud) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Cpath d='M22 18c2 0 3-1.5 2.5-3s-2.5-2-4-1.5c-.5-2-2.5-3.5-5-3.5s-4.5 1.5-5 3.5c-1.5-1-3 0-3.5 1.5S5.5 19 7 19h15' fill='%235af78e' opacity='.9'/%3E%3Ctext x='8' y='27' font-family='monospace' font-size='7' fill='%2357c7ff'%3E%24_%3C/text%3E%3C/svg%3E">
@@ -70,7 +70,7 @@
   <div class="boot-line" data-delay="800"><span class="boot-ok">[  OK  ]</span> Mounted <span class="boot-service">/dev/projects</span> on <span class="boot-highlight">/home/ezike/projects</span></div>
   <div class="boot-line" data-delay="950"><span class="boot-ok">[  OK  ]</span> Started <span class="boot-service">docker.service</span></div>
   <div class="boot-line" data-delay="1100"><span class="boot-ok">[  OK  ]</span> Started <span class="boot-service">terraform-state.service</span></div>
-  <div class="boot-line" data-delay="1250"><span class="boot-ok">[  OK  ]</span> Started <span class="boot-service">aws-credentials.service</span></div>
+  <div class="boot-line" data-delay="1250"><span class="boot-ok">[  OK  ]</span> Started <span class="boot-service">cloud-credentials.service</span></div>
   <div class="boot-line" data-delay="1450"><span class="boot-ok">[  OK  ]</span> Started <span class="boot-service">kubernetes-cluster.service</span></div>
   <div class="boot-line" data-delay="1600"><span class="boot-ok">[  OK  ]</span> Started <span class="boot-service">monitoring-stack.service</span> <span class="boot-dim">(prometheus+grafana)</span></div>
   <div class="boot-line" data-delay="1800"><span class="boot-ok">[  OK  ]</span> Started <span class="boot-service">ci-cd-pipeline.service</span></div>
@@ -129,7 +129,7 @@
     <div class="code-hero">
       <div class="code-block" id="codeBlock">
         <div class="code-line"><span class="kw">import</span> <span class="fn">CloudEngineer</span> <span class="kw">from</span> <span class="str">"ezike"</span></div>
-        <div class="code-line"><span class="kw">import</span> { <span class="fn">Terraform</span>, <span class="fn">Docker</span>, <span class="fn">EKS</span> } <span class="kw">from</span> <span class="str">"@aws/toolkit"</span></div>
+        <div class="code-line"><span class="kw">import</span> { <span class="fn">Terraform</span>, <span class="fn">Docker</span>, <span class="fn">EKS</span> } <span class="kw">from</span> <span class="str">"@cloud/toolkit"</span></div>
         <div class="code-line"><span class="kw">import</span> <span class="fn">Pipeline</span> <span class="kw">from</span> <span class="str">"./ci-cd"</span></div>
         <div class="code-line"><br></div>
         <div class="code-line"><span class="kw">function</span> <span class="fn">EzikeChukwuletam</span><span class="op">() {</span></div>
@@ -155,12 +155,12 @@
   <section>
     <div class="prompt"><span class="cmd">whoami</span></div>
     <div class="output">
-      <p>Cloud Engineer & DevOps practitioner. AWS certified.<br>
+      <p>Cloud Engineer & DevOps practitioner.<br>
       I build infrastructure that scales, automate what should not be manual,<br>
-      and ship production-grade cloud systems on AWS.</p>
+      and ship production-grade cloud systems.</p>
       <br>
       <p class="comment"># currently building at Opex Consulting (Cloud Dept)</p>
-      <p class="comment"># former AWS Cloud Captain — grew a 500-member community to 920+</p>
+      <p class="comment"># former Cloud Captain — grew a 500-member community to 920+</p>
     </div>
   </section>
 
@@ -168,34 +168,19 @@
   <section id="manpage">
     <div class="prompt"><span class="cmd">man ezike</span></div>
     <div class="man-page output">
-      <div class="man-header">EZIKE(1) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Cloud Engineer Manual &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; EZIKE(1)</div>
-      <br>
       <div class="man-section">NAME</div>
-      <div class="man-body">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ezike — cloud engineer, community builder, infrastructure architect</div>
-      <br>
-      <div class="man-section">SYNOPSIS</div>
-      <div class="man-body">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="man-bold">ezike</span> [--deploy] [--automate] [--scale] <span class="man-italic">infrastructure</span></div>
+      <div class="man-body">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ezike Chukwuletam — cloud engineer, community builder, infrastructure architect</div>
       <br>
       <div class="man-section">DESCRIPTION</div>
-      <div class="man-body">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ezike Chukwuletam is a Cloud Engineer based in Lagos, Nigeria, with a
-      passion for building resilient, scalable infrastructure. With hands-on
-      experience across AWS, Terraform, Docker and Kubernetes, he designs
-      systems that teams can rely on at 2am without a phone call.</div>
+      <div class="man-body">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Cloud Engineer based in Lagos, Nigeria, with a passion for building
+      resilient, scalable infrastructure. With hands-on experience across
+      cloud platforms, Terraform, Docker and Kubernetes, he designs systems that teams
+      can rely on at 2am without a phone call.</div>
       <br>
-      <div class="man-body">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Beyond the terminal, he led the AWS Student Community at FUTO from 500
+      <div class="man-body">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Beyond the terminal, he led the Cloud Student Community at FUTO from 500
       to 920+ members as Cloud Captain — running workshops, hackathons and
       study groups that turned curious students into certified engineers.
       He believes the best infrastructure is invisible: it just works.</div>
-      <br>
-      <div class="man-section">OPTIONS</div>
-      <div class="man-body">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="man-bold">--philosophy</span>
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Automate what should not be manual. Ship what matters.</div>
-      <br>
-      <div class="man-body">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="man-bold">--approach</span>
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Infrastructure as Code first. Test in staging, ship with confidence.</div>
-      <br>
-      <div class="man-section">SEE ALSO</div>
-      <div class="man-body">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;terraform(1), docker(1), kubectl(1), aws-cli(1)</div>
     </div>
   </section>
 
@@ -285,7 +270,7 @@
     <div class="stats-grid">
       <div class="stat-block">
         <div class="stat-number">920+</div>
-        <div class="stat-label">community members<br>led as AWS Cloud Captain</div>
+        <div class="stat-label">community members<br>led as Cloud Captain</div>
       </div>
       <div class="stat-block">
         <div class="stat-number">6</div>
@@ -293,7 +278,7 @@
       </div>
       <div class="stat-block">
         <div class="stat-number">2</div>
-        <div class="stat-label">AWS certifications<br>SA-Associate + CCP</div>
+        <div class="stat-label">cloud certifications<br>SA-Associate + CCP</div>
       </div>
     </div>
   </section>
@@ -460,7 +445,7 @@
         <div><span class="yaml-key">- role:</span> <span class="yaml-string">"Graduate Trainee, Cloud Department"</span></div>
         <div class="yaml-indent"><span class="yaml-key">company:</span> <span class="yaml-value">Opex Consulting</span></div>
         <div class="yaml-indent"><span class="yaml-key">period:</span> <span class="yaml-value">Oct 2026 — present</span></div>
-        <div class="yaml-indent"><span class="yaml-key">focus:</span> <span class="yaml-value">AWS infrastructure, IaC, cloud migrations</span></div>
+        <div class="yaml-indent"><span class="yaml-key">focus:</span> <span class="yaml-value">cloud infrastructure, IaC, cloud migrations</span></div>
       </div>
 
       <div class="exp-block">
@@ -468,13 +453,13 @@
         <div><span class="yaml-key">- role:</span> <span class="yaml-string">"Cloud Engineer Intern"</span></div>
         <div class="yaml-indent"><span class="yaml-key">company:</span> <span class="yaml-value">Greenera Technologies</span></div>
         <div class="yaml-indent"><span class="yaml-key">period:</span> <span class="yaml-value">Sep 2024 — Nov 2025</span></div>
-        <div class="yaml-indent"><span class="yaml-key">focus:</span> <span class="yaml-value">AWS deployments, CI/CD, monitoring</span></div>
+        <div class="yaml-indent"><span class="yaml-key">focus:</span> <span class="yaml-value">cloud deployments, CI/CD, monitoring</span></div>
       </div>
 
       <div class="exp-block">
         <span class="exp-dot community"></span>
-        <div><span class="yaml-key">- role:</span> <span class="yaml-string">"AWS Cloud Captain"</span></div>
-        <div class="yaml-indent"><span class="yaml-key">org:</span> <span class="yaml-value">AWS Student Community @ FUTO</span></div>
+        <div><span class="yaml-key">- role:</span> <span class="yaml-string">"Cloud Captain"</span></div>
+        <div class="yaml-indent"><span class="yaml-key">org:</span> <span class="yaml-value">Cloud Student Community @ FUTO</span></div>
         <div class="yaml-indent"><span class="yaml-key">period:</span> <span class="yaml-value">Mar 2024 — May 2026</span></div>
         <div class="yaml-indent"><span class="yaml-key">impact:</span> <span class="yaml-value">grew community 500 → 920+ members</span></div>
       </div>
