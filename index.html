@@ -10,6 +10,12 @@
 </head>
 <body>
 
+<!-- MATRIX RAIN BACKGROUND -->
+<canvas id="matrixRain"></canvas>
+
+<!-- SCROLL PROGRESS BAR -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
 <!-- BOOT SEQUENCE OVERLAY -->
 <div class="boot-overlay" id="bootOverlay">
   <div class="boot-line" data-delay="0"><span class="boot-kernel">[    0.000000]</span> Linux 6.1.0-cloud-amd64 <span class="boot-dim">(ezike@cloud)</span></div>
@@ -151,6 +157,8 @@
           <path d="M95 55 C105 55 110 47 108 40 C106 33 98 30 92 32 C90 22 80 15 68 15 C56 15 46 22 44 32 C38 28 28 32 26 38 C18 38 12 44 14 52 C16 58 22 62 30 60 L95 60 C97 60 100 58 95 55Z" fill="url(#cloudShine)"/>
           <!-- subtle edge -->
           <path d="M95 55 C105 55 110 47 108 40 C106 33 98 30 92 32 C90 22 80 15 68 15 C56 15 46 22 44 32 C38 28 28 32 26 38 C18 38 12 44 14 52 C16 58 22 62 30 60 L95 60 C97 60 100 58 95 55Z" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.15" fill="none"/>
+          <!-- pulse glow animation -->
+          <path class="cloud-pulse" d="M95 55 C105 55 110 47 108 40 C106 33 98 30 92 32 C90 22 80 15 68 15 C56 15 46 22 44 32 C38 28 28 32 26 38 C18 38 12 44 14 52 C16 58 22 62 30 60 L95 60 C97 60 100 58 95 55Z" fill="none" stroke="white" stroke-width="1" opacity="0"/>
         </svg>
         <span style="color:var(--cyan);font-size:11px;letter-spacing:1px;">ezike@cloud</span>
       </div>
@@ -245,12 +253,13 @@
     <div class="file-tree output">
       <br>
 
-      <div class="tree-line">
+      <div class="tree-line expandable" data-project="p1">
         <span class="tree-branch">├── </span>
         <span class="tree-icon">📁</span>
         <span class="tree-name"><a href="#">cloud-sentinel/</a></span>
+        <span class="tree-toggle">▸</span>
       </div>
-      <div class="tree-detail">
+      <div class="tree-detail" id="p1">
         <div class="tree-detail-text">Open-source multi-cloud security scanner with a web dashboard. Scans AWS & Azure environments for misconfigurations and generates compliance reports.</div>
         <div class="project-tech">
           <span class="tech-tag aws">AWS</span>
@@ -260,12 +269,13 @@
         </div>
       </div>
 
-      <div class="tree-line">
+      <div class="tree-line expandable" data-project="p2">
         <span class="tree-branch">├── </span>
         <span class="tree-icon">📁</span>
         <span class="tree-name"><a href="https://github.com/CloudDev-x/event-driven-order-processing" target="_blank" rel="noopener">event-driven-order-processing/</a></span>
+        <span class="tree-toggle">▸</span>
       </div>
-      <div class="tree-detail">
+      <div class="tree-detail" id="p2">
         <div class="tree-detail-text">Real-time order processing pipeline using Kinesis Data Streams, Lambda consumers, and DynamoDB. Handles ingestion, validation, enrichment and storage at scale.</div>
         <div class="project-tech">
           <span class="tech-tag aws">Kinesis</span>
@@ -275,12 +285,13 @@
         </div>
       </div>
 
-      <div class="tree-line">
+      <div class="tree-line expandable" data-project="p3">
         <span class="tree-branch">├── </span>
         <span class="tree-icon">📁</span>
         <span class="tree-name"><a href="#">serverless-document-pipeline/</a></span>
+        <span class="tree-toggle">▸</span>
       </div>
-      <div class="tree-detail">
+      <div class="tree-detail" id="p3">
         <div class="tree-detail-text">S3 uploads trigger SQS → Lambda → Bedrock for AI extraction → DynamoDB storage. Fully serverless, zero servers to manage.</div>
         <div class="project-tech">
           <span class="tech-tag aws">S3</span>
@@ -290,12 +301,13 @@
         </div>
       </div>
 
-      <div class="tree-line">
+      <div class="tree-line expandable" data-project="p4">
         <span class="tree-branch">├── </span>
         <span class="tree-icon">📁</span>
         <span class="tree-name"><a href="https://github.com/CloudDev-x/tender-analysis-agent" target="_blank" rel="noopener">tender-analysis-agent/</a></span>
+        <span class="tree-toggle">▸</span>
       </div>
-      <div class="tree-detail">
+      <div class="tree-detail" id="p4">
         <div class="tree-detail-text">Agentic AI system for RFP and tender analysis. Extracts requirements, matches capabilities, and recommends bid/no-bid decisions.</div>
         <div class="project-tech">
           <span class="tech-tag aws">Bedrock Agents</span>
@@ -304,12 +316,13 @@
         </div>
       </div>
 
-      <div class="tree-line">
+      <div class="tree-line expandable" data-project="p5">
         <span class="tree-branch">├── </span>
         <span class="tree-icon">📁</span>
         <span class="tree-name"><a href="#">incident-triage-bot/</a></span>
+        <span class="tree-toggle">▸</span>
       </div>
-      <div class="tree-detail">
+      <div class="tree-detail" id="p5">
         <div class="tree-detail-text">AI-powered incident response: ingests Alertmanager alerts, pulls context from Loki/Prometheus/Argo CD, generates triage analysis, posts to Slack.</div>
         <div class="project-tech">
           <span class="tech-tag python">Python</span>
@@ -319,12 +332,13 @@
         </div>
       </div>
 
-      <div class="tree-line">
+      <div class="tree-line expandable" data-project="p6">
         <span class="tree-branch">└── </span>
         <span class="tree-icon">📁</span>
         <span class="tree-name"><a href="#">eks-microservices-platform/</a></span>
+        <span class="tree-toggle">▸</span>
       </div>
-      <div class="tree-detail">
+      <div class="tree-detail" id="p6">
         <div class="tree-detail-text">Production-grade Kubernetes on EKS: gateway/orders/notifications microservices, deployed via Argo CD with GitOps workflows and Terraform IaC.</div>
         <div class="project-tech">
           <span class="tech-tag k8s">EKS</span>
@@ -509,7 +523,6 @@
     const delay = parseInt(line.dataset.delay, 10) || 0;
     setTimeout(() => line.classList.add('visible'), delay);
   });
-  // After last line + pause, fade out
   const maxDelay = Math.max(...Array.from(lines).map(l => parseInt(l.dataset.delay, 10) || 0));
   setTimeout(() => {
     window.scrollTo(0, 0);
@@ -542,6 +555,17 @@
   btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 })();
 
+// ---- SCROLL PROGRESS BAR ----
+(function() {
+  const bar = document.getElementById('scrollProgress');
+  if (!bar) return;
+  window.addEventListener('scroll', () => {
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docH > 0 ? (window.scrollY / docH) * 100 : 0;
+    bar.style.width = pct + '%';
+  }, { passive: true });
+})();
+
 // ---- PING ANIMATION (scroll-triggered) ----
 (function() {
   const section = document.getElementById('ping-section');
@@ -563,6 +587,61 @@
     });
   }, { threshold: 0.3 });
   observer.observe(section);
+})();
+
+// ---- EXPANDABLE PROJECT CARDS ----
+(function() {
+  document.querySelectorAll('.tree-line.expandable').forEach(line => {
+    line.addEventListener('click', (e) => {
+      // Don't toggle if clicking actual link with href
+      if (e.target.tagName === 'A' && e.target.getAttribute('href') !== '#') return;
+      e.preventDefault();
+      const id = line.dataset.project;
+      const detail = document.getElementById(id);
+      const toggle = line.querySelector('.tree-toggle');
+      if (!detail) return;
+      detail.classList.toggle('open');
+      if (toggle) toggle.textContent = detail.classList.contains('open') ? '▾' : '▸';
+    });
+  });
+})();
+
+// ---- MATRIX RAIN BACKGROUND ----
+(function() {
+  const canvas = document.getElementById('matrixRain');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w, h, columns, drops;
+  const chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン01';
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+    const fontSize = 14;
+    columns = Math.floor(w / fontSize);
+    drops = new Array(columns).fill(1);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+
+  function draw() {
+    ctx.fillStyle = 'rgba(10, 10, 10, 0.15)';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = 'rgba(90, 247, 142, 0.04)';
+    ctx.font = '14px monospace';
+
+    for (let i = 0; i < drops.length; i++) {
+      const char = chars[Math.floor(Math.random() * chars.length)];
+      ctx.fillText(char, i * 14, drops[i] * 14);
+      if (drops[i] * 14 > h && Math.random() > 0.975) {
+        drops[i] = 0;
+      }
+      drops[i]++;
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
 })();
 </script>
 </body>

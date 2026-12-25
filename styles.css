@@ -34,8 +34,10 @@ body {
   margin: 0 auto;
   padding: 1.5rem 2rem 5rem;
   position: relative;
+  z-index: 1;
 }
 
+/* ---- FLOATING TECH BADGES ---- */
 .floating-badges {
   position: fixed;
   right: calc(50% - 500px);
@@ -68,6 +70,7 @@ body {
 .badge-jenkins { background: #d33c3c22; color: #d33c3c; border: 1px solid #d33c3c44; top: 78%; right: 18px; transform: rotate(-1deg); }
 .badge-grafana { background: #ff6ac122; color: #ff6ac1; border: 1px solid #ff6ac144; top: 88%; right: 0; transform: rotate(3deg); }
 
+/* ---- TERMINAL WINDOW FRAME ---- */
 .terminal-frame {
   border: 1px solid #222;
   border-radius: 8px 8px 0 0;
@@ -102,15 +105,8 @@ body {
 }
 
 .title-bar-nav { display: flex; gap: 16px; }
-.title-bar-nav a {
-  color: var(--dim);
-  text-decoration: none;
-  font-size: 12px;
-  transition: color 0.15s;
-}
-.title-bar-nav a:hover,
-.title-bar-nav a:focus-visible { color: var(--cyan); outline: none; }
 
+/* ---- HAMBURGER MENU ---- */
 .hamburger {
   display: none;
   background: none;
@@ -177,6 +173,7 @@ body {
 }
 .mobile-nav-close:hover { color: var(--text-bright); }
 
+/* ---- SCROLL TO TOP ---- */
 .scroll-top {
   display: none;
   position: fixed;
@@ -203,7 +200,16 @@ body {
   pointer-events: auto;
 }
 .scroll-top:hover { border-color: var(--cyan); }
+.title-bar-nav a {
+  color: var(--dim);
+  text-decoration: none;
+  font-size: 12px;
+  transition: color 0.15s;
+}
+.title-bar-nav a:hover,
+.title-bar-nav a:focus-visible { color: var(--cyan); outline: none; }
 
+/* ---- CONTENT AREA ---- */
 .terminal-body {
   border: 1px solid #222;
   border-top: none;
@@ -220,6 +226,7 @@ section { margin-bottom: 3rem; }
 .output { margin-top: 0.75rem; padding-left: 0; }
 .comment { color: var(--comment); font-style: italic; }
 
+/* ---- CODE HERO ---- */
 .hero-section {
   position: relative;
   margin-bottom: 3rem;
@@ -266,6 +273,7 @@ section { margin-bottom: 3rem; }
 .cm { color: var(--comment); font-style: italic; }
 .var { color: var(--yellow); }
 
+/* ---- HERO PHOTO (BOLD — Jai Manjhi style) ---- */
 .hero-photo-wrap {
   position: relative;
   width: 300px;
@@ -284,10 +292,44 @@ section { margin-bottom: 3rem; }
   display: block;
 }
 
+.hero-photo-placeholder {
+  width: 100%;
+  height: 100%;
+  border: 2px dashed #222;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: linear-gradient(180deg, #0f0f0f 0%, #0a0a0a 100%);
+  color: var(--dim);
+  font-size: 11px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.hero-photo-placeholder .ph-icon {
+  font-size: 5rem;
+  font-weight: 800;
+  color: var(--cyan);
+  opacity: 0.3;
+  letter-spacing: -2px;
+  line-height: 1;
+}
+
+.hero-photo-placeholder .ph-label {
+  color: var(--comment);
+  font-size: 10px;
+  padding: 0 1.5rem;
+}
+
 .hero-photo-wrap::before {
   content: '';
   position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   background: linear-gradient(to top, var(--bg) 0%, transparent 30%);
   z-index: 3;
   pointer-events: none;
@@ -323,6 +365,7 @@ section { margin-bottom: 3rem; }
   color: var(--cyan);
 }
 
+/* ---- BOLD STATEMENT HEADINGS ---- */
 .statement { margin: 3.5rem 0; text-align: left; }
 .statement .prompt-line {
   color: var(--comment);
@@ -342,6 +385,7 @@ section { margin-bottom: 3rem; }
 .statement-text .accent-green { color: var(--green); }
 .statement-text .accent-cyan { color: var(--cyan); }
 
+/* ---- STATS COUNTER ---- */
 .stats-section { margin: 3rem 0; }
 .stats-grid {
   display: grid;
@@ -367,6 +411,7 @@ section { margin-bottom: 3rem; }
   line-height: 1.4;
 }
 
+/* ---- NEOFETCH BLOCK ---- */
 .neofetch {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -396,6 +441,7 @@ section { margin-bottom: 3rem; }
 .color-blocks { display: flex; gap: 2px; margin-top: 0.5rem; }
 .color-block { width: 24px; height: 12px; border-radius: 2px; }
 
+/* ---- LINKS ---- */
 .links-grid { margin-top: 0.75rem; }
 .link-row { display: flex; gap: 1rem; }
 .link-row .perm { color: var(--dim); min-width: 100px; }
@@ -406,6 +452,7 @@ section { margin-bottom: 3rem; }
 }
 .link-row a:hover, .link-row a:focus-visible { color: var(--green); outline: none; }
 
+/* ---- FILE TREE PROJECTS ---- */
 .file-tree {
   margin-top: 0.75rem;
   font-size: 13px;
@@ -423,7 +470,9 @@ section { margin-bottom: 3rem; }
   user-select: none;
 }
 
-.tree-icon { margin-right: 6px; }
+.tree-icon {
+  margin-right: 6px;
+}
 
 .tree-name {
   color: var(--yellow);
@@ -474,6 +523,7 @@ section { margin-bottom: 3rem; }
 .tech-tag.docker { border-color: #2496ed55; color: #2496ed; }
 .tech-tag.k8s { border-color: #326ce555; color: #5b8ff9; }
 
+/* ---- EXPERIENCE TIMELINE ---- */
 .yaml-block { margin-top: 0.75rem; }
 .exp-block {
   margin-bottom: 1.75rem;
@@ -506,10 +556,12 @@ section { margin-bottom: 3rem; }
 .yaml-comment { color: var(--comment); }
 .yaml-indent { padding-left: 1.5rem; }
 
+/* ---- CERTS ---- */
 .cert-line { display: flex; align-items: baseline; gap: 0.75rem; }
 .cert-icon { color: var(--yellow); }
 .cert-name { color: var(--text-bright); }
 
+/* ---- SKILLS BARS ---- */
 .skill-row {
   display: flex;
   align-items: center;
@@ -527,6 +579,7 @@ section { margin-bottom: 3rem; }
 .skill-fill { height: 100%; border-radius: 3px; background: var(--green); }
 .skill-fill.mid { background: var(--cyan); }
 
+/* ---- QUOTE BLOCK ---- */
 .quote-section { margin: 3rem 0; }
 .quote-block {
   margin-top: 0.75rem;
@@ -543,9 +596,11 @@ section { margin-bottom: 3rem; }
 }
 .quote-attr { color: var(--dim); font-size: 11px; margin-top: 0.5rem; }
 
+/* ---- CONTACT ---- */
 .contact-line { margin-bottom: 0.25rem; }
 .contact-label { color: var(--magenta); }
 
+/* ---- FOOTER ---- */
 .footer {
   margin-top: 3rem;
   padding-top: 1.5rem;
@@ -554,7 +609,19 @@ section { margin-bottom: 3rem; }
   color: var(--dim);
   font-size: 12px;
 }
+.footer-status {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 0.75rem;
+  font-size: 11px;
+}
+.status-item { display: flex; align-items: center; gap: 6px; }
+.status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+.status-dot.away { background: var(--yellow); }
+.status-dot.idle { background: var(--dim); }
 
+/* ---- BOTTOM STATUS BAR ---- */
 .bottom-bar {
   position: fixed;
   bottom: 0;
@@ -596,6 +663,7 @@ section { margin-bottom: 3rem; }
 .bar-yellow { background: var(--yellow); }
 .bar-cyan { background: var(--cyan); }
 
+/* ---- BOOT SEQUENCE OVERLAY ---- */
 .boot-overlay {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
@@ -631,6 +699,7 @@ section { margin-bottom: 3rem; }
 .boot-highlight { color: var(--yellow); }
 .boot-kernel { color: var(--magenta); }
 
+/* ---- PING SECTION ---- */
 .ping-output {
   margin-top: 0.75rem;
   font-size: 13px;
@@ -694,6 +763,81 @@ section { margin-bottom: 3rem; }
   margin-left: auto;
 }
 
+/* ---- MATRIX RAIN ---- */
+#matrixRain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* ---- SCROLL PROGRESS BAR ---- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--green), var(--cyan));
+  z-index: 999;
+  transition: width 0.05s linear;
+  box-shadow: 0 0 8px rgba(90, 247, 142, 0.4);
+}
+
+/* ---- CLOUD PULSE ANIMATION ---- */
+.cloud-pulse {
+  animation: cloudPulse 4s ease-in-out infinite;
+}
+
+@keyframes cloudPulse {
+  0%, 100% { opacity: 0; stroke-width: 1; }
+  50% { opacity: 0.3; stroke-width: 2.5; }
+}
+
+/* ---- EXPANDABLE PROJECT CARDS ---- */
+.tree-line.expandable {
+  cursor: pointer;
+  transition: background 0.15s;
+  padding: 4px 6px;
+  margin: 0 -6px;
+  border-radius: 3px;
+}
+.tree-line.expandable:hover {
+  background: rgba(87, 199, 255, 0.05);
+}
+
+.tree-toggle {
+  color: var(--dim);
+  font-size: 11px;
+  margin-left: 8px;
+  transition: color 0.15s;
+  user-select: none;
+}
+.tree-line.expandable:hover .tree-toggle {
+  color: var(--cyan);
+}
+
+.tree-detail {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.35s ease, opacity 0.25s ease, margin 0.35s ease;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.tree-detail.open {
+  max-height: 200px;
+  opacity: 1;
+  margin-top: 0.3rem;
+  margin-bottom: 1.25rem;
+}
+
+/* ---- CURSOR BLINK ---- */
 .cursor {
   display: inline-block;
   width: 8px; height: 16px;
@@ -749,6 +893,7 @@ section { margin-bottom: 3rem; }
   .hero-name { position: static; margin-top: 1rem; font-size: 1.8rem; }
   .bottom-bar { font-size: 10px; padding: 0 0.75rem; }
   .scroll-top { display: flex; bottom: 40px; }
+  /* touch-friendly targets */
   .tree-line { padding: 6px 0; }
   .tree-name a { padding: 4px 0; display: inline-block; }
   .link-row { padding: 6px 0; }
