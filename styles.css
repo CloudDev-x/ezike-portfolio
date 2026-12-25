@@ -296,7 +296,17 @@ section { margin-bottom: 3rem; }
 .prompt { color: var(--prompt); font-weight: 500; }
 .prompt::before { content: "ezike@cloud:~$ "; color: var(--cyan); }
 
-.cmd { color: var(--text-bright); font-weight: 400; }
+.cmd {
+  color: var(--text-bright);
+  font-size: 1.1em;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+  cursor: default;
+}
+.cmd:hover {
+  color: #ff6ac1;
+}
 .output { margin-top: 0.75rem; padding-left: 0; }
 .comment { color: var(--comment); font-style: italic; }
 
@@ -991,3 +1001,61 @@ section { margin-bottom: 3rem; }
   .code-block { font-size: 11px; }
   .bottom-bar .bar-right { display: none; }
 }
+
+/* ---- SECTION REVEAL ON SCROLL ---- */
+.terminal section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.terminal section.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .terminal section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---- SOCIAL PROOF TICKER ---- */
+.ticker-wrap {
+  overflow: hidden;
+  width: 100%;
+  border-top: 1px solid rgba(90, 247, 142, 0.15);
+  border-bottom: 1px solid rgba(90, 247, 142, 0.15);
+  padding: 0.6rem 0;
+  margin: 1.5rem 0;
+}
+.ticker {
+  display: flex;
+  white-space: nowrap;
+  animation: tickerScroll 20s linear infinite;
+}
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 2rem;
+  color: var(--dim);
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+.ticker-item .ticker-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  opacity: 0.6;
+}
+@keyframes tickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+html.light .ticker-wrap {
+  border-color: rgba(0,0,0,0.1);
+}
+html.light .ticker-item { color: #888; }
+html.light .ticker-item .ticker-dot { background: #2a9d4e; }

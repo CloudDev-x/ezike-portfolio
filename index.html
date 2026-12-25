@@ -164,6 +164,24 @@
     </div>
   </section>
 
+  <!-- SOCIAL PROOF TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span class="ticker-item"><span class="ticker-dot"></span>SA-Associate certified</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>920+ community members</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>6 production projects shipped</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Cloud Practitioner certified</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>3+ cloud platforms</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>IaC with Terraform</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>SA-Associate certified</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>920+ community members</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>6 production projects shipped</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Cloud Practitioner certified</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>3+ cloud platforms</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>IaC with Terraform</span>
+    </div>
+  </div>
+
   <!-- MAN PAGE (about me) -->
   <section id="manpage">
     <div class="prompt"><span class="cmd">man ezike</span></div>
@@ -745,6 +763,20 @@
     requestAnimationFrame(draw);
   }
   draw();
+})();
+
+// ---- SECTION REVEAL ON SCROLL ----
+(function(){
+  const sections = document.querySelectorAll('.terminal section');
+  const observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('revealed');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  sections.forEach(function(s){ observer.observe(s); });
 })();
 </script>
 </body>
