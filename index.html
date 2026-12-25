@@ -557,6 +557,20 @@
     </div>
   </section>
 
+  <!-- INTERACTIVE TERMINAL -->
+  <section id="interactive-terminal">
+    <div class="prompt"><span class="cmd">interactive</span></div>
+    <div class="interactive-term">
+      <div class="term-output" id="termOutput">
+        <div class="term-line dim">Type <span style="color:var(--green)">help</span> for available commands</div>
+      </div>
+      <div class="term-input-wrap">
+        <span class="term-prompt-label">ezike@cloud:~$&nbsp;</span>
+        <input type="text" class="term-input" id="termInput" spellcheck="false" autocomplete="off" placeholder="type a command...">
+      </div>
+    </div>
+  </section>
+
   <!-- PROMPT -->
   <section>
     <div class="prompt"><span class="cmd"><span class="cursor"></span></span></div>
@@ -567,6 +581,31 @@
     <div>built by ezike chukwuletam — 2026</div>
   </div>
 
+</div>
+
+<!-- CUSTOM CURSOR TRAIL -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- KONAMI CODE EASTER EGG OVERLAY -->
+<div class="konami-overlay" id="konamiOverlay">
+  <div class="konami-content">
+    <div class="konami-ascii">
+ █████╗  ██████╗ ██████╗███████╗███████╗███████╗
+██╔══██╗██╔════╝██╔════╝██╔════╝██╔════╝██╔════╝
+███████║██║     ██║     █████╗  ███████╗███████╗
+██╔══██║██║     ██║     ██╔══╝  ╚════██║╚════██║
+██║  ██║╚██████╗╚██████╗███████╗███████║███████║
+╚═╝  ╚═╝ ╚═════╝ ╚═════╝╚══════╝╚══════╝╚══════╝
+     ██████╗ ██████╗  █████╗ ███╗  ██╗████████╗███████╗██████╗
+    ██╔════╝ ██╔══██╗██╔══██╗████╗ ██║╚══██╔══╝██╔════╝██╔══██╗
+    ██║  ███╗██████╔╝███████║██╔██╗██║   ██║   █████╗  ██║  ██║
+    ██║   ██║██╔══██╗██╔══██║██║╚████║   ██║   ██╔══╝  ██║  ██║
+    ╚██████╔╝██║  ██║██║  ██║██║ ╚███║   ██║   ███████╗██████╔╝
+     ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚══╝   ╚═╝   ╚══════╝╚═════╝
+    </div>
+    <div class="konami-msg">// sudo hire ezike --force<span class="konami-blink">_</span></div>
+    <div class="konami-hint">↑↑↓↓←→←→BA</div>
+  </div>
 </div>
 
 <!-- SCROLL TO TOP -->

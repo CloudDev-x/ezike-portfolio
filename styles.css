@@ -1126,3 +1126,219 @@ html.light .ticker-wrap {
 }
 html.light .ticker-item { color: #888; }
 html.light .ticker-item .ticker-dot { background: #2a9d4e; }
+
+/* ---- GLITCH TEXT EFFECT ---- */
+.hero-name {
+  cursor: pointer;
+}
+.hero-name.glitching {
+  animation: glitchShake 0.4s ease;
+}
+@keyframes glitchShake {
+  0% { transform: translate(0); }
+  10% { transform: translate(-2px, 1px); }
+  20% { transform: translate(2px, -1px); }
+  30% { transform: translate(-1px, -2px); }
+  40% { transform: translate(1px, 2px); }
+  50% { transform: translate(-2px, -1px); }
+  60% { transform: translate(2px, 1px); }
+  70% { transform: translate(-1px, 2px); }
+  80% { transform: translate(1px, -2px); }
+  90% { transform: translate(-2px, 1px); }
+  100% { transform: translate(0); }
+}
+.hero-name.glitching::before,
+.hero-name.glitching::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero-name.glitching::before {
+  color: var(--red);
+  animation: glitchClip1 0.4s linear;
+  clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%);
+  transform: translate(-2px, -1px);
+}
+.hero-name.glitching::after {
+  color: var(--cyan);
+  animation: glitchClip2 0.4s linear;
+  clip-path: polygon(0 66%, 100% 66%, 100% 100%, 0 100%);
+  transform: translate(2px, 1px);
+}
+@keyframes glitchClip1 {
+  0% { clip-path: polygon(0 0, 100% 0, 100% 20%, 0 20%); transform: translate(-3px, -2px); }
+  25% { clip-path: polygon(0 40%, 100% 40%, 100% 60%, 0 60%); transform: translate(3px, 1px); }
+  50% { clip-path: polygon(0 10%, 100% 10%, 100% 45%, 0 45%); transform: translate(-2px, 2px); }
+  75% { clip-path: polygon(0 70%, 100% 70%, 100% 90%, 0 90%); transform: translate(2px, -1px); }
+  100% { clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%); transform: translate(-2px, -1px); }
+}
+@keyframes glitchClip2 {
+  0% { clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%); transform: translate(3px, 2px); }
+  25% { clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%); transform: translate(-3px, -1px); }
+  50% { clip-path: polygon(0 50%, 100% 50%, 100% 85%, 0 85%); transform: translate(2px, -2px); }
+  75% { clip-path: polygon(0 5%, 100% 5%, 100% 25%, 0 25%); transform: translate(-2px, 1px); }
+  100% { clip-path: polygon(0 66%, 100% 66%, 100% 100%, 0 100%); transform: translate(2px, 1px); }
+}
+
+/* ---- 3D PARALLAX TILT ON PHOTO ---- */
+.hero-photo-wrap {
+  transition: transform 0.1s ease-out;
+  transform-style: preserve-3d;
+  perspective: 800px;
+}
+.hero-photo-wrap .tilt-shine {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+  background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.12) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.hero-photo-wrap:hover .tilt-shine {
+  opacity: 1;
+}
+
+/* ---- CUSTOM CURSOR GLOW ---- */
+.cursor-glow {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(90, 247, 142, 0.4) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.3s, width 0.2s, height 0.2s;
+  mix-blend-mode: screen;
+}
+.cursor-glow.visible { opacity: 1; }
+.cursor-glow.clicking {
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle, rgba(90, 247, 142, 0.6) 0%, transparent 70%);
+}
+html.light .cursor-glow { display: none; }
+
+/* ---- KONAMI CODE EASTER EGG ---- */
+.konami-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.97);
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+.konami-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+.konami-content {
+  text-align: center;
+}
+.konami-ascii {
+  color: var(--green);
+  font-size: 8px;
+  line-height: 1.1;
+  white-space: pre;
+  text-shadow: 0 0 20px rgba(90, 247, 142, 0.6), 0 0 60px rgba(90, 247, 142, 0.2);
+  animation: konamiPulse 2s ease-in-out infinite;
+}
+@keyframes konamiPulse {
+  0%, 100% { text-shadow: 0 0 20px rgba(90, 247, 142, 0.6), 0 0 60px rgba(90, 247, 142, 0.2); }
+  50% { text-shadow: 0 0 30px rgba(90, 247, 142, 0.9), 0 0 80px rgba(90, 247, 142, 0.4); }
+}
+.konami-msg {
+  color: var(--cyan);
+  font-size: 18px;
+  margin-top: 2rem;
+  letter-spacing: 1px;
+}
+.konami-blink {
+  animation: blink 1s step-end infinite;
+}
+.konami-hint {
+  color: var(--dim);
+  font-size: 11px;
+  margin-top: 1rem;
+  letter-spacing: 2px;
+}
+
+/* ---- TEXT SCRAMBLE EFFECT ---- */
+.cmd .scramble-char {
+  display: inline-block;
+  color: var(--magenta);
+  animation: scrambleChar 0.05s linear;
+}
+
+/* ---- INTERACTIVE TERMINAL ---- */
+.interactive-term {
+  margin-top: 0.75rem;
+  border: 1px solid #222;
+  border-radius: 4px;
+  background: rgba(0,0,0,0.3);
+  padding: 1rem;
+  max-height: 350px;
+  display: flex;
+  flex-direction: column;
+}
+.term-output {
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 0.75rem;
+  max-height: 250px;
+  scrollbar-width: thin;
+  scrollbar-color: #333 transparent;
+}
+.term-line {
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.term-line.dim { color: var(--dim); }
+.term-line.green { color: var(--green); }
+.term-line.cyan { color: var(--cyan); }
+.term-line.yellow { color: var(--yellow); }
+.term-line.red { color: var(--red); }
+.term-line.magenta { color: var(--magenta); }
+.term-line.ascii-art-line {
+  line-height: 1.1;
+  font-size: 10px;
+  color: var(--green);
+}
+.term-input-wrap {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid #1a1a1a;
+  padding-top: 0.5rem;
+}
+.term-prompt-label {
+  color: var(--cyan);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.term-input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text-bright);
+  font-family: inherit;
+  font-size: 13px;
+  caret-color: var(--green);
+}
+.term-input::placeholder { color: var(--dim); opacity: 0.5; }
+html.light .interactive-term { background: rgba(0,0,0,0.04); border-color: #ccc; }
+html.light .term-input-wrap { border-color: #ddd; }
+html.light .term-input { color: var(--text-bright); }
