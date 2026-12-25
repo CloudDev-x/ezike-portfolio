@@ -39,7 +39,11 @@ html.light .dot.red { background: #e74c3c; }
 html.light .dot.yellow { background: #f1c40f; }
 html.light .dot.green { background: #2ecc71; }
 html.light .bottom-bar { background: #e0e0e0; border-color: #ccc; }
-html.light .boot-overlay { background: #f0f0f0; }
+html.light .boot-overlay { background: #e8e8e8; }
+html.light .boot-ascii { color: #2a9d4e; text-shadow: none; }
+html.light .boot-scanline { background: rgba(0,0,0,0.03); }
+html.light .boot-progress { background: rgba(0,0,0,0.08); }
+html.light .boot-progress-bar { box-shadow: none; }
 html.light .hero-photo { filter: grayscale(60%) contrast(1.1) brightness(1); }
 html.light .hero-photo-wrap::before { background: linear-gradient(to top, var(--bg) 0%, transparent 30%); }
 html.light .hero-bg-text { -webkit-text-stroke: 1px #ddd; }
@@ -751,7 +755,7 @@ section { margin-bottom: 3rem; }
 .boot-overlay {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: #0a0a0a;
+  background: #050505;
   z-index: 9999;
   padding: 2rem;
   font-size: 13px;
@@ -762,26 +766,89 @@ section { margin-bottom: 3rem; }
   justify-content: flex-start;
 }
 
+.boot-content {
+  flex: 1;
+  overflow: hidden;
+}
+
+.boot-scanline {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: rgba(90, 247, 142, 0.08);
+  animation: scanline 3s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+@keyframes scanline {
+  0% { top: 0; }
+  100% { top: 100%; }
+}
+
+.boot-ascii {
+  color: var(--green);
+  font-size: 11px;
+  line-height: 1.2;
+  white-space: pre;
+  margin-bottom: 1rem;
+  opacity: 0;
+  animation: bootAsciiIn 0.4s ease forwards;
+  text-shadow: 0 0 8px rgba(90, 247, 142, 0.4);
+}
+@keyframes bootAsciiIn {
+  0% { opacity: 0; transform: translateY(-10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
 .boot-overlay.boot-done {
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.4s ease-out;
+  transition: opacity 0.5s ease-out;
 }
 
 .boot-line {
   opacity: 0;
   white-space: nowrap;
   margin-bottom: 2px;
-  line-height: 1.5;
+  line-height: 1.6;
+  transform: translateX(-5px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.boot-line.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.boot-welcome.visible {
+  animation: bootWelcomePulse 0.6s ease;
+}
+@keyframes bootWelcomePulse {
+  0% { text-shadow: none; }
+  50% { text-shadow: 0 0 12px rgba(243, 249, 157, 0.6); }
+  100% { text-shadow: none; }
 }
 
-.boot-line.visible { opacity: 1; }
 .boot-ok { color: var(--green); font-weight: 700; }
 .boot-fail { color: var(--red); font-weight: 700; }
 .boot-service { color: var(--cyan); }
 .boot-dim { color: var(--dim); }
 .boot-highlight { color: var(--yellow); }
 .boot-kernel { color: var(--magenta); }
+
+.boot-progress {
+  height: 3px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 2px;
+  margin-top: 1rem;
+  overflow: hidden;
+}
+.boot-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--green), var(--cyan));
+  border-radius: 2px;
+  transition: width 0.15s linear;
+  box-shadow: 0 0 8px rgba(90, 247, 142, 0.4);
+}
 
 /* ---- PING SECTION ---- */
 .ping-output {
