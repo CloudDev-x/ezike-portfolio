@@ -3,7 +3,50 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ezike@cloud ~ $</title>
+<title>Ezike Chukwuletam — Cloud Engineer</title>
+<meta name="description" content="Cloud Engineer & DevOps practitioner. AWS certified. I build infrastructure that scales, automate what should not be manual, and ship production-grade cloud systems.">
+<meta name="author" content="Ezike Chukwuletam">
+<meta name="keywords" content="Cloud Engineer, DevOps, AWS, Terraform, Docker, Kubernetes, EKS, Lagos, Nigeria">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Ezike Chukwuletam — Cloud Engineer">
+<meta property="og:description" content="AWS-certified Cloud Engineer & DevOps practitioner. Building infrastructure that scales.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="hero-photo.jpg">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Ezike Chukwuletam — Cloud Engineer">
+<meta name="twitter:description" content="AWS-certified Cloud Engineer & DevOps practitioner. Building infrastructure that scales.">
+
+<!-- Favicon (terminal cloud) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Cpath d='M22 18c2 0 3-1.5 2.5-3s-2.5-2-4-1.5c-.5-2-2.5-3.5-5-3.5s-4.5 1.5-5 3.5c-1.5-1-3 0-3.5 1.5S5.5 19 7 19h15' fill='%235af78e' opacity='.9'/%3E%3Ctext x='8' y='27' font-family='monospace' font-size='7' fill='%2357c7ff'%3E%24_%3C/text%3E%3C/svg%3E">
+
+<!-- JSON-LD Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Ezike Chukwuletam",
+  "jobTitle": "Cloud Engineer",
+  "url": "https://ezike-portfolio.ezikeletam.workers.dev",
+  "sameAs": [
+    "https://github.com/clouddev-x",
+    "https://linkedin.com/in/ezike-chukwuletam"
+  ],
+  "email": "chukwuletamezike@gmail.com",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Opex Consulting"
+  },
+  "knowsAbout": ["AWS", "Terraform", "Docker", "Kubernetes", "DevOps", "Cloud Engineering"],
+  "hasCredential": [
+    {"@type": "EducationalOccupationalCredential", "credentialCategory": "certification", "name": "AWS Solutions Architect – Associate"},
+    {"@type": "EducationalOccupationalCredential", "credentialCategory": "certification", "name": "AWS Cloud Practitioner"}
+  ]
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
@@ -64,6 +107,7 @@
       <a href="#experience">experience</a>
       <a href="#contact">contact</a>
     </nav>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme">☀</button>
     <button class="hamburger" id="menuBtn" aria-label="Open menu">≡</button>
   </div>
 </div>
@@ -83,25 +127,25 @@
   <section id="about" class="hero-section">
     <div class="hero-bg-text">CLOUD</div>
     <div class="code-hero">
-      <div class="code-block">
-        <div><span class="kw">import</span> <span class="fn">CloudEngineer</span> <span class="kw">from</span> <span class="str">"ezike"</span></div>
-        <div><span class="kw">import</span> { <span class="fn">Terraform</span>, <span class="fn">Docker</span>, <span class="fn">EKS</span> } <span class="kw">from</span> <span class="str">"@aws/toolkit"</span></div>
-        <div><span class="kw">import</span> <span class="fn">Pipeline</span> <span class="kw">from</span> <span class="str">"./ci-cd"</span></div>
-        <br>
-        <div><span class="kw">function</span> <span class="fn">EzikeChukwuletam</span><span class="op">() {</span></div>
-        <div>  <span class="kw">const</span> <span class="var">role</span> <span class="op">=</span> <span class="str">"Cloud Engineer"</span></div>
-        <div>  <span class="kw">const</span> <span class="var">location</span> <span class="op">=</span> <span class="str">"Lagos, Nigeria"</span></div>
-        <div>  <span class="kw">const</span> <span class="var">company</span> <span class="op">=</span> <span class="str">"Opex Consulting"</span></div>
-        <br>
-        <div>  <span class="kw">return</span> {</div>
-        <div>    <span class="var">mission</span>: <span class="str">"Build infra that scales"</span>,</div>
-        <div>    <span class="var">certs</span>: [<span class="str">"SA-Associate"</span>, <span class="str">"CCP"</span>],</div>
-        <div>    <span class="var">community</span>: <span class="num">920</span>+ <span class="cm">// members led</span></div>
-        <div>  }</div>
-        <div><span class="op">}</span></div>
+      <div class="code-block" id="codeBlock">
+        <div class="code-line"><span class="kw">import</span> <span class="fn">CloudEngineer</span> <span class="kw">from</span> <span class="str">"ezike"</span></div>
+        <div class="code-line"><span class="kw">import</span> { <span class="fn">Terraform</span>, <span class="fn">Docker</span>, <span class="fn">EKS</span> } <span class="kw">from</span> <span class="str">"@aws/toolkit"</span></div>
+        <div class="code-line"><span class="kw">import</span> <span class="fn">Pipeline</span> <span class="kw">from</span> <span class="str">"./ci-cd"</span></div>
+        <div class="code-line"><br></div>
+        <div class="code-line"><span class="kw">function</span> <span class="fn">EzikeChukwuletam</span><span class="op">() {</span></div>
+        <div class="code-line">  <span class="kw">const</span> <span class="var">role</span> <span class="op">=</span> <span class="str">"Cloud Engineer"</span></div>
+        <div class="code-line">  <span class="kw">const</span> <span class="var">location</span> <span class="op">=</span> <span class="str">"Lagos, Nigeria"</span></div>
+        <div class="code-line">  <span class="kw">const</span> <span class="var">company</span> <span class="op">=</span> <span class="str">"Opex Consulting"</span></div>
+        <div class="code-line"><br></div>
+        <div class="code-line">  <span class="kw">return</span> {</div>
+        <div class="code-line">    <span class="var">mission</span>: <span class="str">"Build infra that scales"</span>,</div>
+        <div class="code-line">    <span class="var">certs</span>: [<span class="str">"SA-Associate"</span>, <span class="str">"CCP"</span>],</div>
+        <div class="code-line">    <span class="var">community</span>: <span class="num">920</span>+ <span class="cm">// members led</span></div>
+        <div class="code-line">  }</div>
+        <div class="code-line"><span class="op">}</span></div>
       </div>
       <div class="hero-photo-wrap">
-        <img class="hero-photo" src="hero-photo.jpg" alt="Ezike Chukwuletam">
+        <img class="hero-photo" src="hero-photo.jpg" alt="Ezike Chukwuletam" loading="lazy">
         <div class="hero-name">EZIKE<br><span class="name-accent">CHUKWULETAM.</span></div>
       </div>
     </div>
@@ -117,6 +161,41 @@
       <br>
       <p class="comment"># currently building at Opex Consulting (Cloud Dept)</p>
       <p class="comment"># former AWS Cloud Captain — grew a 500-member community to 920+</p>
+    </div>
+  </section>
+
+  <!-- MAN PAGE (about me) -->
+  <section id="manpage">
+    <div class="prompt"><span class="cmd">man ezike</span></div>
+    <div class="man-page output">
+      <div class="man-header">EZIKE(1) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Cloud Engineer Manual &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; EZIKE(1)</div>
+      <br>
+      <div class="man-section">NAME</div>
+      <div class="man-body">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ezike — cloud engineer, community builder, infrastructure architect</div>
+      <br>
+      <div class="man-section">SYNOPSIS</div>
+      <div class="man-body">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="man-bold">ezike</span> [--deploy] [--automate] [--scale] <span class="man-italic">infrastructure</span></div>
+      <br>
+      <div class="man-section">DESCRIPTION</div>
+      <div class="man-body">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ezike Chukwuletam is a Cloud Engineer based in Lagos, Nigeria, with a
+      passion for building resilient, scalable infrastructure. With hands-on
+      experience across AWS, Terraform, Docker and Kubernetes, he designs
+      systems that teams can rely on at 2am without a phone call.</div>
+      <br>
+      <div class="man-body">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Beyond the terminal, he led the AWS Student Community at FUTO from 500
+      to 920+ members as Cloud Captain — running workshops, hackathons and
+      study groups that turned curious students into certified engineers.
+      He believes the best infrastructure is invisible: it just works.</div>
+      <br>
+      <div class="man-section">OPTIONS</div>
+      <div class="man-body">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="man-bold">--philosophy</span>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Automate what should not be manual. Ship what matters.</div>
+      <br>
+      <div class="man-body">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="man-bold">--approach</span>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Infrastructure as Code first. Test in staging, ship with confidence.</div>
+      <br>
+      <div class="man-section">SEE ALSO</div>
+      <div class="man-body">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;terraform(1), docker(1), kubectl(1), aws-cli(1)</div>
     </div>
   </section>
 
@@ -529,6 +608,42 @@
     overlay.classList.add('boot-done');
     setTimeout(() => { overlay.style.display = 'none'; window.scrollTo(0, 0); }, 500);
   }, maxDelay + 800);
+})();
+
+// ---- THEME TOGGLE ----
+(function() {
+  const btn = document.getElementById('themeToggle');
+  if (!btn) return;
+  const saved = localStorage.getItem('theme');
+  if (saved === 'light') { document.documentElement.classList.add('light'); btn.textContent = '☾'; }
+  btn.addEventListener('click', () => {
+    const isLight = document.documentElement.classList.toggle('light');
+    btn.textContent = isLight ? '☾' : '☀';
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  });
+})();
+
+// ---- TYPING ANIMATION ON CODE BLOCK ----
+(function() {
+  const block = document.getElementById('codeBlock');
+  if (!block) return;
+  const lines = block.querySelectorAll('.code-line');
+  lines.forEach(l => l.style.opacity = '0');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        lines.forEach((line, i) => {
+          setTimeout(() => {
+            line.style.opacity = '1';
+            line.style.transition = 'opacity 0.15s';
+          }, i * 120);
+        });
+        observer.disconnect();
+      }
+    });
+  }, { threshold: 0.2 });
+  // Start after boot sequence finishes
+  setTimeout(() => observer.observe(block), 3200);
 })();
 
 // ---- MOBILE NAV ----

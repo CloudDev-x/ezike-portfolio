@@ -15,6 +15,53 @@
   --comment: #6a6a6a;
 }
 
+/* ---- LIGHT THEME ---- */
+html.light {
+  --bg: #f0f0f0;
+  --text: #3a3a3a;
+  --text-bright: #1a1a1a;
+  --green: #1a8a3e;
+  --cyan: #0a6abf;
+  --yellow: #8a7a00;
+  --red: #c0392b;
+  --magenta: #9b2d86;
+  --orange: #c46210;
+  --dim: #777;
+  --prompt: #1a8a3e;
+  --comment: #888;
+}
+
+html.light body { background: var(--bg); }
+html.light .terminal-frame,
+html.light .title-bar { background: #e0e0e0; border-color: #ccc; }
+html.light .terminal-body { border-color: #ccc; background: #f5f5f5; }
+html.light .dot.red { background: #e74c3c; }
+html.light .dot.yellow { background: #f1c40f; }
+html.light .dot.green { background: #2ecc71; }
+html.light .bottom-bar { background: #e0e0e0; border-color: #ccc; }
+html.light .boot-overlay { background: #f0f0f0; }
+html.light .hero-photo { filter: grayscale(60%) contrast(1.1) brightness(1); }
+html.light .hero-photo-wrap::before { background: linear-gradient(to top, var(--bg) 0%, transparent 30%); }
+html.light .hero-bg-text { -webkit-text-stroke: 1px #ddd; }
+html.light .stat-block { border-color: #ddd; }
+html.light .skill-bar { background: #ddd; }
+html.light .fetch-divider { border-color: #ccc; }
+html.light .quote-block { background: #eee; }
+html.light .exp-block::before { background: #ccc; }
+html.light .exp-dot { border-color: var(--bg); }
+html.light .tree-line.expandable:hover { background: rgba(10, 106, 191, 0.08); }
+html.light .mobile-nav { background: rgba(240, 240, 240, 0.97); }
+html.light .scroll-top { background: #e0e0e0; border-color: #bbb; }
+html.light #matrixRain { opacity: 0.08; }
+html.light .scroll-progress { box-shadow: 0 0 8px rgba(26, 138, 62, 0.3); }
+html.light .ping-status { border-color: var(--green); background: rgba(26, 138, 62, 0.06); }
+html.light .tech-tag { border-color: #bbb; color: #555; }
+html.light .tech-tag.aws { border-color: #c4621088; color: #c46210; }
+html.light .tech-tag.terraform { border-color: #6b2fa088; color: #6b2fa0; }
+html.light .tech-tag.python { border-color: #2a5f8888; color: #2a5f88; }
+html.light .tech-tag.docker { border-color: #1a7ec088; color: #1a7ec0; }
+html.light .tech-tag.k8s { border-color: #2a5acb88; color: #2a5acb; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
@@ -105,6 +152,33 @@ body {
 }
 
 .title-bar-nav { display: flex; gap: 16px; }
+
+/* ---- THEME TOGGLE ---- */
+.theme-toggle {
+  background: none;
+  border: 1px solid #333;
+  border-radius: 4px;
+  color: var(--yellow);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 2px 8px;
+  line-height: 1.2;
+  transition: border-color 0.15s, color 0.15s;
+}
+.theme-toggle:hover { border-color: var(--yellow); }
+html.light .theme-toggle { border-color: #aaa; color: var(--cyan); }
+html.light .theme-toggle:hover { border-color: var(--cyan); }
+
+/* ---- MAN PAGE ---- */
+.man-page { font-size: 13px; line-height: 1.6; }
+.man-header { color: var(--text-bright); font-weight: 700; font-size: 12px; letter-spacing: 0.5px; }
+.man-section { color: var(--cyan); font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 1px; }
+.man-body { color: var(--text); white-space: pre-wrap; }
+.man-bold { color: var(--text-bright); font-weight: 700; }
+.man-italic { color: var(--green); font-style: italic; }
+
+/* ---- CODE TYPING ANIMATION ---- */
+.code-line { opacity: 0; }
 
 /* ---- HAMBURGER MENU ---- */
 .hamburger {
