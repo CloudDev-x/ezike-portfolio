@@ -772,7 +772,8 @@ section { margin-bottom: 3rem; }
   height: 100%;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.6;
+  opacity: 0.3;
+  mix-blend-mode: screen;
 }
 
 /* ---- SCROLL PROGRESS BAR ---- */

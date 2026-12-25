@@ -626,12 +626,15 @@
   window.addEventListener('resize', resize);
 
   function draw() {
-    ctx.fillStyle = 'rgba(10, 10, 10, 0.15)';
+    // Fade previous frame slightly instead of clearing
+    ctx.fillStyle = 'rgba(10, 10, 10, 0.06)';
     ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = 'rgba(90, 247, 142, 0.04)';
+    ctx.fillStyle = 'rgba(90, 247, 142, 0.15)';
     ctx.font = '14px monospace';
 
     for (let i = 0; i < drops.length; i++) {
+      // Only draw ~30% of columns per frame for a sparser look
+      if (Math.random() > 0.3) { drops[i]++; continue; }
       const char = chars[Math.floor(Math.random() * chars.length)];
       ctx.fillText(char, i * 14, drops[i] * 14);
       if (drops[i] * 14 > h && Math.random() > 0.975) {
